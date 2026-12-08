@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anderson Amaya — Soporte IT y Ciberseguridad</title>
+<meta name="description" content="Portafolio de Anderson Ezequiel Amaya Canales, estudiante de Ingeniería en Ciencias de la Computación con enfoque en soporte IT y seguridad de la información.">
+<meta property="og:title" content="Anderson Amaya — Portafolio">
+<meta property="og:description" content="Soporte IT, desarrollo web y ciberseguridad. San Salvador, El Salvador.">
+<!-- Cambia el dominio si usas otro -->
+<meta property="og:image" content="https://anderson.is-a.dev/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'>AA</text></svg>">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{
+    --bg:#fafaf9; --surface:#ffffff; --text:#1c1917; --muted:#57534e; --faint:#6f6863;
+    --line:#e7e5e4; --accent:#0f766e; --accent-soft:#f0fdfa; --radius:12px;
+    --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0c0a09; --surface:#161412; --text:#f5f5f4; --muted:#b5afab; --faint:#9c958f;
+      --line:#292524; --accent:#5eead4; --accent-soft:#0f2a27; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--mono);font-weight:700;font-size:15px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  @media (max-width:720px){
+    nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding-top:12px}
+    .links{width:100%;overflow-x:auto;gap:20px;padding-bottom:10px;scrollbar-width:none}
+    .links::-webkit-scrollbar{display:none}
+    .links a{white-space:nowrap;padding:4px 0}
+  }
+
+  /* Hero */
+  .hero{padding-top:88px;padding-bottom:64px}
+  .tag{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:18px;display:inline-flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.025em;font-weight:750;margin-bottom:18px}
+  .lead{font-size:clamp(17px,2.2vw,19px);color:var(--muted);max-width:640px;margin-bottom:30px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);transition:transform .15s,border-color .15s}
+  .btn:hover{transform:translateY(-1px);border-color:var(--text)}
+  .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 0;font-size:14px;color:var(--muted)}
+  .meta span+span::before{content:"/";margin:0 12px;color:var(--line)}
+  @media (max-width:720px){.meta{flex-direction:column}.meta span+span::before{display:none}}
+
+  /* Sections */
+  section{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-bottom:28px}
+  p + p{margin-top:14px}
+  .about{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+  .about p{color:var(--muted)}
+  .facts{display:grid;gap:14px;align-content:start}
+  .fact{padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .fact b{display:block;font-size:22px;letter-spacing:-.02em}
+  .fact span{font-size:13px;color:var(--muted)}
+  @media (max-width:720px){.about{grid-template-columns:1fr}}
+
+  /* Timeline */
+  .timeline{display:grid;gap:18px}
+  .item{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .when{font-family:var(--mono);font-size:13px;color:var(--faint);padding-top:3px}
+  .item h3{font-size:17px;margin-bottom:2px}
+  .org{font-size:14px;color:var(--accent);margin-bottom:10px;font-weight:550}
+  .item ul{padding-left:18px;color:var(--muted);font-size:15px}
+  .item li + li{margin-top:4px}
+  @media (max-width:720px){.item{grid-template-columns:1fr;gap:6px}}
+
+  /* Projects */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--faint);transform:translateY(-2px)}
+  .card h3{font-size:18px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+  .status{font-family:var(--mono);font-size:11px;font-weight:500;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;align-self:flex-start}
+  .status.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .status.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+  .soon{color:var(--faint);font-weight:500}
+  .card p{color:var(--muted);font-size:15px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+  .chip{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+  .card-links{display:flex;gap:16px;font-size:14px;font-weight:600}
+  .card-links a{border-bottom:1px solid var(--line)}
+  .card-links a:hover{border-color:var(--text)}
+
+  /* Certs */
+  .certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:720px){.certs{grid-template-columns:1fr}}
+  .cert{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .cert b{font-size:15px;font-weight:600;display:block}
+  .cert span{font-size:13px;color:var(--muted)}
+  .cert time{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap}
+  .more{margin-top:24px}
+  .more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:"+";font-family:var(--mono);color:var(--faint)}
+  .more[open] summary::after{content:"−"}
+  .more summary span{color:var(--faint);font-weight:500}
+  .more[open] summary{margin-bottom:12px}
+  @media (max-width:720px){.cert{padding:12px 14px}}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:720px){.skills{grid-template-columns:1fr}}
+  .skill h3{font-size:14px;font-family:var(--mono);color:var(--faint);font-weight:500;margin-bottom:12px}
+  .skill .chips{margin:0}
+  .skill .chip{background:transparent;border:1px solid var(--line);color:var(--text)}
+
+  /* Contact */
+  .contact{text-align:center;padding-top:72px;padding-bottom:72px}
+  .contact h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+  .contact .actions{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--faint)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+  .js .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">anderson<span>.</span>amaya</a>
+    <div class="links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="tag"><span class="dot"></span>Disponible para oportunidades</div>
+  <h1>Anderson Ezequiel<br>Amaya Canales</h1>
+  <p class="lead">Estudiante de Ingeniería en Ciencias de la Computación con experiencia en mesa de servicio y soporte IT. Me estoy especializando en seguridad de la información y construyo herramientas web en mi tiempo libre.</p>
+  <div class="actions">
+    <a class="btn primary" href="#contacto">Contactarme</a>
+    <a class="btn" href="https://github.com/ezecanales" target="_blank" rel="noopener">GitHub</a>
+    <!-- Cuando subas tu CV como cv.pdf en la misma carpeta, quita los comentarios de esta línea:
+    <a class="btn" href="cv.pdf" download>Descargar CV</a> -->
+  </div>
+  <div class="meta">
+    <span>San Salvador, El Salvador</span>
+    <span>Universidad Don Bosco</span>
+    <span>Español nativo · Inglés A2→B1</span>
+  </div>
+</header>
+
+<section id="sobre-mi" class="wrap reveal">
+  <div class="label">01 — Sobre mí</div>
+  <h2>Soporte, infraestructura y seguridad</h2>
+  <div class="about">
+    <div>
+      <p>Estudio Ingeniería en Ciencias de la Computación en la Universidad Don Bosco desde 2024. Antes completé un Bachillerato Técnico Vocacional en Desarrollo de Software, así que combino una base de programación con experiencia práctica en soporte técnico.</p>
+      <p>En la Mesa de Servicio de GBM atendí usuarios de forma remota, gestioné tickets e incidentes y escalé casos siguiendo procesos ITIL. En mi servicio social en la UDB me encargué del mantenimiento y la configuración de los equipos de los laboratorios.</p>
+      <p>Mi meta es crecer hacia un rol en ciberseguridad, como NOC/SOC o análisis de seguridad. Además, ayudo en el negocio familiar de comida con la atención al cliente y la resolución de problemas, y uso herramientas de IA para analizar, depurar y mejorar mi código.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>GBM</b><span>Pasantía en Mesa de Servicio, atendiendo usuarios de Costa Rica</span></div>
+      <div class="fact"><b>400 h</b><span>Servicio social en soporte IT en la UDB</span></div>
+      <div class="fact"><b>Cisco</b><span>Ruta Junior Cybersecurity Analyst en curso</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="wrap reveal">
+  <div class="label">02 — Experiencia</div>
+  <h2>Experiencia y formación</h2>
+  <div class="timeline">
+    <div class="item">
+      <div class="when">Sep – Nov 2026</div>
+      <div>
+        <h3>Pasante de Mesa de Servicio</h3>
+        <div class="org">GBM · San Salvador</div>
+        <ul>
+          <li>Soporte remoto a usuarios de un cliente regional en Costa Rica.</li>
+          <li>Registro y seguimiento de tickets, incidentes y requerimientos en iTop.</li>
+          <li>Verificación de permisos de grupos en Azure y escalamiento al área de accesos.</li>
+          <li>Gestión de PIN de impresoras Lexmark y trabajo en servidores por escritorio remoto.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Dic 2025 – Jul 2026</div>
+      <div>
+        <h3>Servicio Social — Soporte IT</h3>
+        <div class="org">Universidad Don Bosco · Campus Antiguo Cuscatlán</div>
+        <ul>
+          <li>Mantenimiento y limpieza preventiva de equipos de cómputo.</li>
+          <li>Actualizaciones de sistema operativo y optimización de equipos.</li>
+          <li>Instalación y configuración del software usado en clases.</li>
+          <li>Configuración de permisos de administrador y de usuario para estudiantes.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2024 – Actualidad</div>
+      <div>
+        <h3>Ingeniería en Ciencias de la Computación</h3>
+        <div class="org">Universidad Don Bosco</div>
+        <ul><li>Materias cursadas incluyen Redes; enfoque en seguridad de la información.</li></ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2021 – 2023</div>
+      <div>
+        <h3>Bachillerato Técnico Vocacional en Desarrollo de Software</h3>
+        <div class="org">Instituto Nacional de Antiguo Cuscatlán</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="wrap reveal">
+  <div class="label">03 — Proyectos</div>
+  <h2>Proyectos</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Compilador Online <span class="status">Aplicación web</span></h3>
+      <p>IDE web multilenguaje: ejecuta código en el navegador y en servidor (Java, C#, C++ y más), con varios archivos, formateo, ejemplos por lenguaje, enlaces para compartir y push a GitHub.</p>
+      <div class="chips"><span class="chip">Vite</span><span class="chip">JavaScript</span><span class="chip">Wandbox API</span><span class="chip">Vercel</span></div>
+      <div class="card-links">
+        <a href="https://github.com/ezecanales/compilador-online" target="_blank" rel="noopener">Código ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Convertidor a Markdown <span class="status live">En línea</span></h3>
+      <p>Convierte PDF y otros documentos a Markdown limpio para pasárselos a modelos de IA usando menos tokens.</p>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">Vercel</span></div>
+      <div class="card-links">
+        <a href="https://convertidor-markdown.vercel.app" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Detector de IA <span class="status">En desarrollo</span></h3>
+      <p>Aplicación web para analizar si textos, documentos, imágenes y videos fueron generados con inteligencia artificial.</p>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">Vercel</span></div>
+      <div class="card-links">
+        <a href="https://github.com/ezecanales/detector-ia" target="_blank" rel="noopener">Código ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Monitor PC <span class="status">v1.1 · Windows</span></h3>
+      <p>App de escritorio para Windows que muestra procesos, archivos y estado del equipo, y se conecta por MCP con asistentes de IA (Claude, Gemini, ChatGPT). Toda acción requiere la aprobación del usuario.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">PySide</span><span class="chip">MCP</span></div>
+      <div class="card-links">
+        <!-- Cuando subas el repo: <a href="https://github.com/ezecanales/monitor-pc" target="_blank" rel="noopener">Código ↗</a> -->
+        <span class="soon">Repositorio próximamente</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="certificaciones" class="wrap reveal">
+  <div class="label">04 — Certificaciones</div>
+  <h2>Certificaciones y cursos</h2>
+  <div class="certs">
+    <div class="cert"><div><b>Google IT Support Professional Certificate</b><span>Google · Coursera</span></div><time>Feb 2026</time></div>
+    <div class="cert"><div><b>Oracle Database Fundamentals</b><span>Oracle</span></div><time>Nov 2023</time></div>
+    <div class="cert"><div><b>Cybersecurity Fundamentals</b><span>Palo Alto Networks</span></div><time>Jul 2026</time></div>
+    <div class="cert"><div><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy</span></div><time>Ago 2026</time></div>
+    <div class="cert"><div><b>Junior Cybersecurity Analyst</b><span>Cisco Networking Academy</span></div><time>En curso</time></div>
+    <div class="cert"><div><b>Certificado de Ciberseguridad</b><span>IBM SkillsBuild</span></div><time>En curso</time></div>
+  </div>
+  <details class="more">
+  <summary>Cursos de GBM University <span>(6)</span></summary>
+  <div class="certs">
+    <div class="cert"><div><b>ITIL 4 Basics</b><span>Gestión de servicios de TI</span></div><time>Nov 2026</time></div>
+    <div class="cert"><div><b>Fundamentos ISO 27001</b><span>Seguridad de la información</span></div><time>Nov 2026</time></div>
+    <div class="cert"><div><b>Ethical Hacker</b><span>Seguridad ofensiva</span></div><time>Oct 2026</time></div>
+    <div class="cert"><div><b>Inducción al NOC</b><span>Monitoreo y gestión de alertas</span></div><time>Nov 2026</time></div>
+    <div class="cert"><div><b>Gestión de Incidentes, Solicitudes, Problemas y Accesos</b><span>Procesos de mesa de servicio</span></div><time>Sep 2026</time></div>
+    <div class="cert"><div><b>Excel Básico, Intermedio y Avanzado</b><span>Power Query · PowerPivot</span></div><time>Nov 2026</time></div>
+  </div>
+  </details>
+</section>
+
+<section id="habilidades" class="wrap reveal">
+  <div class="label">05 — Habilidades</div>
+  <h2>Habilidades</h2>
+  <div class="skills">
+    <div class="skill">
+      <h3>// Soporte e infraestructura</h3>
+      <div class="chips"><span class="chip">Mesa de servicio</span><span class="chip">ITIL</span><span class="chip">iTop</span><span class="chip">Azure (permisos)</span><span class="chip">Soporte remoto</span><span class="chip">Mantenimiento de equipos</span><span class="chip">Windows</span></div>
+    </div>
+    <div class="skill">
+      <h3>// Desarrollo</h3>
+      <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">C#</span><span class="chip">PHP</span><span class="chip">Python</span><span class="chip">Git / GitHub</span></div>
+    </div>
+    <div class="skill">
+      <h3>// Datos y seguridad</h3>
+      <div class="chips"><span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">Oracle DB</span><span class="chip">Redes</span><span class="chip">ISO 27001</span><span class="chip">Fundamentos de ciberseguridad</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact wrap reveal">
+  <div class="label">06 — Contacto</div>
+  <h2>¿Trabajamos juntos?</h2>
+  <p>Busco oportunidades en soporte IT, NOC/SOC y ciberseguridad. Escríbeme y te respondo pronto.</p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:ezequielamaya129@gmail.com">ezequielamaya129@gmail.com</a>
+    <a class="btn" href="https://github.com/ezecanales" target="_blank" rel="noopener">github.com/ezecanales</a>
+    <!-- Agrega tu LinkedIn: <a class="btn" href="https://linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener">LinkedIn</a> -->
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Anderson Amaya</span>
+    <span>Publicado en Vercel</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .08 });
+    els.forEach(el => io.observe(el));
+  } else { els.forEach(el => el.classList.add('on')); }
+</script>
+</body>
+</html>
